@@ -1,19 +1,22 @@
-version: '3.8'
-
 services:
   espocrm-db:
     image: mariadb:10.11
     container_name: espocrm-db
+    command: --max-allowed-packet=64M
     restart: unless-stopped
+
     environment:
-      MARIADB_ROOT_PASSWORD: root_password_change_me
-      MARIADB_DATABASE: espo_crm
+      MARIADB_ROOT_PASSWORD:  replace with actuial password
+      MARIADB_DATABASE: espocrm
       MARIADB_USER: espocrm
-      MARIADB_PASSWORD: espocrm_password_change_me
+      MARIADB_PASSWORD: replace with actuial password
+
     volumes:
-      - espocrm_db_data:/var/lib/mysql
-    networks:
-      - espocrm-network
+      - mariadb_data:/var/lib/mysql
+
+    ports:
+      - "3306:3306"
+
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
@@ -22,41 +25,43 @@ services:
       start_period: 15s
 
   espocrm:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: espocrm-app
+    image: soapbox-crm-espocrm:latest
+    container_name: espocrm
     restart: unless-stopped
+
     depends_on:
       espocrm-db:
         condition: service_healthy
+
     environment:
       ESPOCRM_DATABASE_HOST: espocrm-db
       ESPOCRM_DATABASE_PORT: 3306
-      ESPOCRM_DATABASE_NAME: espo_crm
       ESPOCRM_DATABASE_USER: espocrm
-      ESPOCRM_DATABASE_PASSWORD: espocrm_password_change_me
-      ESPOCRM_SITE_URL: "http://localhost:8080"
-    ports:
-      - "8080:80"
+      ESPOCRM_DATABASE_PASSWORD: replace with actuial password
+      ESPOCRM_DATABASE_NAME: espocrm
+      ESPOCRM_SITE_URL: https://ipa.soapbox.cloud:7443/crm
+
     volumes:
       - espocrm_data:/var/www/html/data
       - espocrm_custom:/var/www/html/custom
       - espocrm_client_custom:/var/www/html/client/custom
-    networks:
-      - espocrm-network
+
+    ports:
+      - "8080:80"
 
 volumes:
-  espocrm_db_data:
-    driver: local
+  mariadb_data:
+    external: true
+    name: espocrm_mariadb_data
+
   espocrm_data:
-    driver: local
+    external: true
+    name: espocrm_espocrm_data
+
   espocrm_custom:
-    driver: local
+    external: true
+    name: espocrm_espocrm_custom
+
   espocrm_client_custom:
-    driver: local
-
-networks:
-  espocrm-network:
-    driver: bridge
-
+    external: true
+    name: espocrm_espocrm_client_custom
