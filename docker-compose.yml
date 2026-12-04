@@ -6,10 +6,10 @@ services:
     restart: unless-stopped
 
     environment:
-      MARIADB_ROOT_PASSWORD:  replace with actuial password
+      MARIADB_ROOT_PASSWORD:  replace with actual password
       MARIADB_DATABASE: espocrm
       MARIADB_USER: espocrm
-      MARIADB_PASSWORD: replace with actuial password
+      MARIADB_PASSWORD: replace with actual password
 
     volumes:
       - mariadb_data:/var/lib/mysql
@@ -37,7 +37,7 @@ services:
       ESPOCRM_DATABASE_HOST: espocrm-db
       ESPOCRM_DATABASE_PORT: 3306
       ESPOCRM_DATABASE_USER: espocrm
-      ESPOCRM_DATABASE_PASSWORD: replace with actuial password
+      ESPOCRM_DATABASE_PASSWORD: replace with actual password
       ESPOCRM_DATABASE_NAME: espocrm
       ESPOCRM_SITE_URL: https://ipa.soapbox.cloud:7443/crm
 
