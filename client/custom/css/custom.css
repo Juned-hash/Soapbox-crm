@@ -931,3 +931,36 @@ body > footer .credit,
 footer .credit {
     display: none !important;
 }
+
+
+/* Dedicated Login Page Centering (isolated from app .content layout) */
+body .container.content.login-page-container,
+body[data-navbar=side] .container.content.login-page-container,
+body[data-navbar=side].minimized:not(.side-menu-opened) .container.content.login-page-container {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+ 
+.login-page-container > .container-centering {
+    width: 100% !important;
+    height: auto !important;
+    top: 0 !important;
+    position: static !important;
+    display: flex !important;
+    justify-content: center !important;
+}
+ 
+.login-page-container > .container-centering > #login {
+    width: 100% !important;
+    max-width: 400px !important;
+    margin: 0 auto !important;
+    top: 0 !important;
+    position: static !important;
+}
