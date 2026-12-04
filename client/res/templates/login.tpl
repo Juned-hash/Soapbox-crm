@@ -1,4 +1,4 @@
-<div class="container content">
+<div class="container content login-page-container">
     <div class="container-centering">
     <div id="login" class="panel panel-default block-center-sm">
         <div class="panel-heading">
