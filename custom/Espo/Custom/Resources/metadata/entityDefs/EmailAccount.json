@@ -1,0 +1,33 @@
+{
+    "fields": {
+        "smtpAuthMechanism": {
+            "type": "enum",
+            "options": ["login", "crammd5", "plain", "xoauth"],
+            "default": "login"
+        },
+        "imapAuthMechanism": {
+            "type": "enum",
+            "options": ["plain", "xoauth"],
+            "default": "plain"
+        },
+        "oAuthAccount": {
+            "type": "link",
+            "entity": "OAuthAccount"
+        },
+        "smtpOAuthAccount": {
+            "type": "link",
+            "entity": "OAuthAccount"
+        }
+    },
+    "links": {
+        "oAuthAccount": {
+            "type": "belongsTo",
+            "entity": "OAuthAccount"
+        },
+        "smtpOAuthAccount": {
+            "type": "belongsTo",
+            "entity": "OAuthAccount"
+        }
+    }
+}
+

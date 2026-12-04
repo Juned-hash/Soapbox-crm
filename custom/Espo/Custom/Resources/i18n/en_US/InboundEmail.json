@@ -1,0 +1,21 @@
+{
+    "fields": {
+        "imapAuthMechanism": "IMAP Auth Mechanism",
+        "oAuthAccount": "OAuth Account",
+        "smtpOAuthAccount": "OAuth Account"
+    },
+    "links": {
+        "oAuthAccount": "OAuth Account",
+        "smtpOAuthAccount": "OAuth Account"
+    },
+    "options": {
+        "smtpAuthMechanism": {
+            "xoauth": "OAuth 2.0 / XOAUTH2"
+        },
+        "imapAuthMechanism": {
+            "plain": "Basic / Password",
+            "xoauth": "OAuth 2.0 / XOAUTH2"
+        }
+    }
+}
+

@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  espocrm-db:
+    image: mariadb:10.11
+    container_name: espocrm-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password_change_me
+      MARIADB_DATABASE: espo_crm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: espocrm_password_change_me
+    volumes:
+      - espocrm_db_data:/var/lib/mysql
+    networks:
+      - espocrm-network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  espocrm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: espocrm-app
+    restart: unless-stopped
+    depends_on:
+      espocrm-db:
+        condition: service_healthy
+    environment:
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_PORT: 3306
+      ESPOCRM_DATABASE_NAME: espo_crm
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: espocrm_password_change_me
+      ESPOCRM_SITE_URL: "http://localhost:8080"
+    ports:
+      - "8080:80"
+    volumes:
+      - espocrm_data:/var/www/html/data
+      - espocrm_custom:/var/www/html/custom
+      - espocrm_client_custom:/var/www/html/client/custom
+    networks:
+      - espocrm-network
+
+volumes:
+  espocrm_db_data:
+    driver: local
+  espocrm_data:
+    driver: local
+  espocrm_custom:
+    driver: local
+  espocrm_client_custom:
+    driver: local
+
+networks:
+  espocrm-network:
+    driver: bridge
+

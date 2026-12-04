@@ -1,0 +1,129 @@
+{
+    "fields": {
+        "password": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "imapAuthMechanism",
+                        "value": "xoauth"
+                    }
+                ]
+            }
+        },
+        "smtpPassword": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "notEquals",
+                        "attribute": "smtpAuthMechanism",
+                        "value": "xoauth"
+                    }
+                ]
+            }
+        },
+        "oAuthAccount": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "imapAuthMechanism",
+                        "value": "xoauth"
+                    }
+                ]
+            },
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "imapAuthMechanism",
+                        "value": "xoauth"
+                    }
+                ]
+            }
+        },
+        "smtpOAuthAccount": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "smtpAuthMechanism",
+                        "value": "xoauth"
+                    }
+                ]
+            },
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "equals",
+                        "attribute": "smtpAuthMechanism",
+                        "value": "xoauth"
+                    }
+                ]
+            }
+        },
+        "smtpUsername": {
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "and",
+                        "value": [
+                            {
+                                "type": "isTrue",
+                                "attribute": "useSmtp"
+                            },
+                            {
+                                "type": "isTrue",
+                                "attribute": "smtpAuth"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "fetchSince": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "isTrue",
+                        "attribute": "useImap"
+                    }
+                ]
+            },
+            "readOnly": {
+                "conditionGroup": [
+                    {
+                        "type": "isNotEmpty",
+                        "attribute": "fetchData"
+                    }
+                ]
+            },
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "isTrue",
+                        "attribute": "useImap"
+                    }
+                ]
+            }
+        },
+        "sentFolder": {
+            "visible": {
+                "conditionGroup": [
+                    {
+                        "type": "isTrue",
+                        "attribute": "storeSentEmails"
+                    }
+                ]
+            },
+            "required": {
+                "conditionGroup": [
+                    {
+                        "type": "isTrue",
+                        "attribute": "storeSentEmails"
+                    }
+                ]
+            }
+        }
+    }
+}

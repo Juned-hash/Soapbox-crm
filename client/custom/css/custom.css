@@ -1,0 +1,933 @@
+/* ==========================================================================
+   EspoCRM Enterprise Custom Design System & Glassmorphism Theme
+   Fixed: Side-by-Side Layout, Restored Icons & Styled Dropdowns
+   ========================================================================== */
+
+/* Google Fonts Import: Roboto */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* Root Variables & Design Tokens */
+:root {
+    --blue: #1e63ac;
+    --blue-gradient: linear-gradient(135deg, var(--blue), #2B7DD4);
+    --sidebar-width: 270px;
+    --sidebar-minimized-width: 56px;
+    --sidebar-bg: #ffffff;
+    --sidebar-text: #000000;
+    --sidebar-hover-bg: rgb(202 234 250 / var(--tw-bg-opacity, 1));
+    --sidebar-active-bg: rgb(202 234 250 / var(--tw-bg-opacity, 1));
+    --tw-bg-opacity: 1;
+
+    /* Strict Allowed Font Sizes: 45px, 32px, 26px, 20px, 18px, 16px, 14px, 12px */
+    --font-size-hero: 45px;
+    --font-size-h1: 32px;
+    --font-size-h2: 26px;
+    --font-size-h3: 20px;
+    --font-size-h4: 18px;
+    --font-size-body: 16px;
+    --font-size-sub: 14px;
+    --font-size-micro: 12px;
+
+    /* EspoCRM Native Variable Overrides */
+    --navbar-width: 270px;
+    --navbar-inverse-bg: #ffffff;
+    --navbar-bg: rgba(255, 255, 255, 0.85);
+    --navbar-inverse-border: rgba(226, 232, 240, 0.9);
+    --navbar-inverse-link-color: #000000;
+    --navbar-inverse-link-hover-color: #000000;
+    --navbar-inverse-link-hover-bg: rgb(202 234 250 / var(--tw-bg-opacity, 1));
+    --navbar-inverse-link-active-bg: rgb(202 234 250 / var(--tw-bg-opacity, 1));
+    --brand-primary: #1e63ac;
+    --panel-border-radius: 16px;
+    --border-radius: 10px;
+    --border-radius-base: 10px;
+    --input-border-radius: 10px;
+    --top-bar-height: 64px;
+}
+
+/* ==========================================================================
+   Global Reset & Base Typography (Safe for Icons)
+   ========================================================================== */
+html,
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+input,
+textarea,
+button,
+select,
+label,
+table,
+th,
+td,
+.form-control,
+.btn,
+.label-text,
+.full-label {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Explicitly restore Font Awesome 6 Free and Glyphicon icon fonts */
+:root {
+    --fa-style-family-classic: 'Font Awesome 6 Free' !important;
+}
+
+.fa,
+.fas,
+.far,
+.fal,
+.fab,
+.fa-solid,
+.fa-regular,
+.fa-brands,
+.fa-classic,
+[class*="fa-"],
+[class*="icon-"] {
+    font-family: 'Font Awesome 6 Free' !important;
+    font-style: normal !important;
+    font-variant: normal !important;
+    text-rendering: auto !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+}
+
+.fa::before,
+.fas::before,
+.far::before,
+.fal::before,
+.fab::before,
+.fa-solid::before,
+.fa-regular::before,
+.fa-brands::before,
+.fa-classic::before,
+[class*="fa-"]::before {
+    font-family: 'Font Awesome 6 Free' !important;
+    font-style: normal !important;
+    font-variant: normal !important;
+    text-rendering: auto !important;
+}
+
+.fas,
+.fa-solid,
+.fas::before,
+.fa-solid::before {
+    font-weight: 900 !important;
+}
+
+.far,
+.fa-regular,
+.far::before,
+.fa-regular::before {
+    font-weight: 400 !important;
+}
+
+.fab,
+.fa-brands,
+.fab::before,
+.fa-brands::before {
+    font-family: 'Font Awesome 6 Brands' !important;
+    font-weight: 400 !important;
+}
+
+.glyphicon,
+.glyphicon::before {
+    font-family: 'Glyphicons Halflings' !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+}
+
+/* Body & Background */
+html,
+body {
+    font-size: var(--font-size-body);
+    /* 16px */
+    background: linear-gradient(135deg, #f0f4f8 0%, #e2eafc 50%, #edf2f7 100%) !important;
+    background-attachment: fixed !important;
+    color: #0f172a !important;
+    min-height: 100vh;
+}
+
+/* Strict Font Size Classes & Heading Overrides */
+h1,
+.h1,
+.fs-1 {
+    font-size: var(--font-size-h1) !important;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+h2,
+.h2,
+.fs-2 {
+    font-size: var(--font-size-h2) !important;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+h3,
+.h3,
+.fs-3 {
+    font-size: var(--font-size-h3) !important;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+h4,
+.h4,
+.fs-4 {
+    font-size: var(--font-size-h4) !important;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+h5,
+.h5,
+.fs-5 {
+    font-size: var(--font-size-body) !important;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+h6,
+.h6,
+.fs-6 {
+    font-size: var(--font-size-sub) !important;
+    font-weight: 500;
+    color: #475569;
+}
+
+.display-1,
+.font-size-45 {
+    font-size: var(--font-size-hero) !important;
+}
+
+.font-size-32 {
+    font-size: var(--font-size-h1) !important;
+}
+
+.font-size-26 {
+    font-size: var(--font-size-h2) !important;
+}
+
+.font-size-20 {
+    font-size: var(--font-size-h3) !important;
+}
+
+.font-size-18 {
+    font-size: var(--font-size-h4) !important;
+}
+
+.font-size-16 {
+    font-size: var(--font-size-body) !important;
+}
+
+.font-size-14,
+.small,
+small {
+    font-size: var(--font-size-sub) !important;
+}
+
+.font-size-12,
+.micro {
+    font-size: var(--font-size-micro) !important;
+}
+
+/* ==========================================================================
+   Side-by-Side Layout Architecture (Sidebar + Page Content)
+   ========================================================================== */
+
+/* Neutralize master.tpl #header so it does NOT push #content down */
+#header {
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+/* Sidebar: Fixed Vertical Strip on the Left (270px) */
+body[data-navbar=side] #navbar .navbar,
+body[data-navbar=side].minimized.side-menu-opened #navbar .navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: var(--sidebar-width) !important;
+    height: 100vh !important;
+    background-color: var(--sidebar-bg) !important;
+    border-right: 1px solid rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.03) !important;
+    z-index: 1030 !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* Sidebar Logo / Brand Header */
+body[data-navbar=side] #navbar .navbar-header {
+    width: var(--sidebar-width) !important;
+    height: 64px !important;
+    background-color: #ffffff !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.9) !important;
+    padding: 0.75rem 1.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+body[data-navbar=side] #navbar .navbar-header>a.navbar-brand {
+    padding: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+body[data-navbar=side] #navbar .navbar-header>a.navbar-brand img.logo,
+.navbar-brand img.logo,
+.logo-container img.logo {
+    max-height: 42px !important;
+    max-width: 190px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    filter: none !important;
+}
+
+/* Top Horizontal Bar (Search, +, Notifications, User Menu) */
+body[data-navbar=side] #navbar .navbar-right,
+body[data-navbar=side].minimized.side-menu-opened #navbar .navbar-right {
+    position: fixed !important;
+    top: 0 !important;
+    left: var(--sidebar-width) !important;
+    right: 0 !important;
+    width: calc(100vw - var(--sidebar-width)) !important;
+    height: var(--top-bar-height) !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03) !important;
+    margin: 0 !important;
+    padding: 0 1.5rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 0.75rem !important;
+    z-index: 1020 !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right>li {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    position: relative !important;
+    margin: 0 !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right>li>a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 0.65rem !important;
+    border-radius: 10px !important;
+    color: #475569 !important;
+    transition: all 0.15s ease !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right>li>a:hover,
+body[data-navbar=side] #navbar .navbar-right>li.open>a {
+    background-color: rgb(202 234 250 / 0.65) !important;
+    color: #0f172a !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right>li.global-search-container {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 0.25rem 0 0 !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right>li.global-search-container>.input-group {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    height: 40px !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right,
+body[data-navbar=side] #navbar .navbar-right-container {
+    overflow: visible !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right input.global-search-input {
+    width: 240px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    border-radius: 10px !important;
+    padding: 0 0.85rem !important;
+    font-size: var(--font-size-sub) !important;
+    line-height: 40px !important;
+    box-sizing: border-box !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right>li.global-search-container .input-group-btn {
+    display: flex !important;
+    align-items: center !important;
+    width: auto !important;
+    height: 40px !important;
+    margin-left: 0.35rem !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right .global-search-container a.global-search-button,
+body[data-navbar=side].minimized.side-menu-opened #navbar .navbar-right .global-search-container a.global-search-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 0 0.65rem !important;
+    margin: 0 !important;
+    border-radius: 10px !important;
+    color: #475569 !important;
+    border: none !important;
+    text-decoration: none !important;
+    transition: all 0.15s ease !important;
+}
+
+body[data-navbar=side] #navbar .navbar-right .global-search-container a.global-search-button:hover,
+body[data-navbar=side].minimized.side-menu-opened #navbar .navbar-right .global-search-container a.global-search-button:hover {
+    background-color: rgb(202 234 250 / 0.65) !important;
+    color: #0f172a !important;
+}
+
+/* Page Content (Placed Side-by-Side to the Right of the Sidebar) */
+body[data-navbar=side] #content,
+body[data-navbar=side] .content {
+    margin-left: var(--sidebar-width) !important;
+    width: calc(100% - var(--sidebar-width)) !important;
+    max-width: calc(100% - var(--sidebar-width)) !important;
+    padding-top:  12px!important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+    padding-bottom: 12px !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    min-height: calc(100vh - var(--top-bar-height)) !important;
+}
+
+/* ==========================================================================
+   Minimized / Collapsed Sidebar State (body.minimized:not(.side-menu-opened))
+   ========================================================================== */
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar {
+    width: var(--sidebar-minimized-width) !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar-header {
+    width: var(--sidebar-minimized-width) !important;
+    padding: 0 !important;
+    justify-content: center !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar-logo-container,
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar-brand img {
+    display: none !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar a.side-menu-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: var(--top-bar-height) !important;
+    padding: 0 !important;
+    border-right: none !important;
+    color: #475569 !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar ul.tabs {
+    width: var(--sidebar-minimized-width) !important;
+    padding: 0.75rem 0.35rem !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar ul.tabs>li.tab>a,
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar ul.tabs>li.in-more>a,
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar ul.tabs>li.more>a {
+    padding: 0.65rem 0 !important;
+    justify-content: center !important;
+    gap: 0 !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar ul.tabs>li.tab-divider {
+    display: none !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar a.minimizer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0.5rem auto !important;
+    width: 36px !important;
+    height: 36px !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar-right {
+    left: var(--sidebar-minimized-width) !important;
+    width: calc(100vw - var(--sidebar-minimized-width)) !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #content,
+body[data-navbar=side].minimized:not(.side-menu-opened) .content {
+    margin-left: var(--sidebar-minimized-width) !important;
+    width: calc(100% - var(--sidebar-minimized-width)) !important;
+    max-width: calc(100% - var(--sidebar-minimized-width)) !important;
+}
+
+body[data-navbar=side] #main {
+    background: transparent !important;
+    width: 100% !important;
+}
+
+/* ==========================================================================
+   Sidebar Menu Items (Hover, Active & Colors)
+   ========================================================================== */
+body[data-navbar=side] #navbar .navbar ul.tabs {
+    width: var(--sidebar-width) !important;
+    background-color: var(--sidebar-bg) !important;
+    padding: 0.75rem 0.6rem !important;
+    margin: 0 !important;
+    list-style: none !important;
+}
+
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.in-more {
+    margin: 0.2rem 0 !important;
+    display: block !important;
+}
+
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab>a,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.in-more>a {
+    color: var(--sidebar-text) !important;
+    font-weight: 500 !important;
+    font-size: var(--font-size-sub) !important;
+    /* 14px */
+    padding: 0.65rem 1rem !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.85rem !important;
+    border: none !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Sidebar Icons */
+body[data-navbar=side] #navbar .navbar ul.tabs span.short-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    font-size: 15px !important;
+    color: #475569 !important;
+}
+
+body[data-navbar=side] #navbar .navbar ul.tabs span.full-label {
+    color: var(--sidebar-text) !important;
+    font-size: var(--font-size-sub) !important;
+    font-weight: 500 !important;
+}
+
+/* Sidebar Item Hover State */
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab>a:hover,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.in-more>a:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgb(202 234 250 / var(--tw-bg-opacity, 1)) !important;
+    color: #000000 !important;
+}
+
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab>a:hover span.short-label,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab>a:hover span.full-label,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab>a:hover * {
+    color: #000000 !important;
+}
+
+/* Sidebar Item Active State */
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab.active>a,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.in-more.active>a,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab>a.active {
+    --tw-bg-opacity: 1;
+    background-color: rgb(202 234 250 / var(--tw-bg-opacity, 1)) !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab.active>a span.short-label,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab.active>a span.full-label,
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab.active>a * {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+/* Sidebar Dividers (CRM, Activities labels) */
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab-divider {
+    padding: 0.85rem 1rem 0.35rem 1rem !important;
+    margin-top: 0.4rem !important;
+}
+
+body[data-navbar=side] #navbar .navbar ul.tabs>li.tab-divider .label-text {
+    font-size: var(--font-size-micro) !important;
+    /* 12px */
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: #64748b !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   Dropdowns & Selects (Fixed & Restored)
+   ========================================================================== */
+
+/* Bootstrap & EspoCRM Standard Dropdowns */
+.dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0;
+    right: auto;
+    z-index: 2000 !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 40px 0 rgba(15, 23, 42, 0.16) !important;
+    padding: 0.4rem !important;
+    min-width: 180px !important;
+}
+
+/* Right-Hand Dropdown Alignment: Fixes off-screen clipping */
+.navbar-right .dropdown-menu,
+.dropdown-menu-right,
+.dropdown-menu.pull-right,
+.pull-right>.dropdown-menu,
+.menu-container .dropdown-menu,
+.notifications-button-container .dropdown-menu,
+.quick-create-container .dropdown-menu,
+.nav.navbar-nav.navbar-right .dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+    min-width: 210px !important;
+    max-width: calc(100vw - 20px) !important;
+    transform: none !important;
+}
+
+.open>.dropdown-menu {
+    display: block !important;
+}
+
+/* Sidebar "..." (More) & Group Pop-out Menus (Float beside sidebar, above page) */
+body[data-navbar=side] #navbar .navbar .nav>li.more>.dropdown-menu,
+body[data-navbar=side] #navbar .navbar .nav>li.tab-group>.dropdown-menu,
+body[data-navbar=side].minimized.side-menu-opened #navbar .navbar .nav>li.more>.dropdown-menu,
+body[data-navbar=side].minimized.side-menu-opened #navbar .navbar .nav>li.tab-group>.dropdown-menu {
+    position: fixed !important;
+    top: 0 !important;
+    left: var(--sidebar-width) !important;
+    right: auto !important;
+    bottom: auto !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    z-index: 1050 !important;
+    min-width: 240px !important;
+    padding: 0.6rem !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar .nav>li.more>.dropdown-menu,
+body[data-navbar=side].minimized:not(.side-menu-opened) #navbar .navbar .nav>li.tab-group>.dropdown-menu {
+    left: var(--sidebar-minimized-width) !important;
+}
+
+body[data-navbar=side] #navbar .navbar .nav>li.more.open>.dropdown-menu {
+    display: block !important;
+}
+
+body[data-navbar=side] #navbar .navbar .nav>li.more>.dropdown-menu>li.tab-divider {
+    display: block !important;
+    padding: 0.65rem 0.75rem 0.25rem 0.75rem !important;
+    font-size: var(--font-size-micro) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    color: #64748b !important;
+    font-weight: 700 !important;
+}
+
+.dropdown-menu>li>a {
+    font-size: var(--font-size-sub) !important;
+    /* 14px */
+    font-weight: 500 !important;
+    color: #0f172a !important;
+    border-radius: 8px !important;
+    padding: 0.6rem 1rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    white-space: nowrap !important;
+    transition: all 0.15s ease !important;
+}
+
+.dropdown-menu>li>a .item-icon {
+    width: 18px !important;
+    text-align: center !important;
+    color: #64748b !important;
+}
+
+.dropdown-menu>li>a:hover .item-icon {
+    color: #000000 !important;
+}
+
+.dropdown-menu>li>a:hover,
+.dropdown-menu>li>a:focus,
+.dropdown-menu>li.active>a {
+    --tw-bg-opacity: 1;
+    background-color: rgb(202 234 250 / var(--tw-bg-opacity, 1)) !important;
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+
+/* Native Select Inputs (With Restored Chevron Arrow) */
+select.form-control,
+.form-select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 2.25rem 0.5rem 0.85rem !important;
+    font-size: var(--font-size-sub) !important;
+    color: #0f172a !important;
+    cursor: pointer !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%231e63ac'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 1.15rem 1.15rem !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+}
+
+select.form-control:focus {
+    border-color: #1e63ac !important;
+    box-shadow: 0 0 0 4px rgba(30, 99, 172, 0.15) !important;
+    outline: none !important;
+}
+
+/* Selectize Searchable Dropdowns */
+.selectize-input {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    border-radius: 10px !important;
+    padding: 0.5rem 0.85rem !important;
+    font-size: var(--font-size-sub) !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+}
+
+.selectize-input.focus {
+    border-color: #1e63ac !important;
+    box-shadow: 0 0 0 4px rgba(30, 99, 172, 0.15) !important;
+}
+
+.selectize-dropdown {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.16) !important;
+    z-index: 2000 !important;
+    padding: 0.35rem !important;
+}
+
+.selectize-dropdown .option {
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 8px !important;
+    font-size: var(--font-size-sub) !important;
+}
+
+.selectize-dropdown .option.active,
+.selectize-dropdown .option:hover {
+    background-color: rgb(202 234 250) !important;
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   Glassmorphism Cards, Panels & Dashlets
+   ========================================================================== */
+.glass-card,
+.panel.panel-default,
+.panel,
+.list-container>.list,
+.card {
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px 0 rgba(31, 38, 135, 0.07) !important;
+    margin-bottom: 24px !important;
+    overflow: visible !important;
+}
+
+.panel-heading,
+.glass-card-header {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7) !important;
+    padding: 1rem 1.5rem !important;
+    border-top-left-radius: 16px !important;
+    border-top-right-radius: 16px !important;
+    font-weight: 700 !important;
+    font-size: var(--font-size-h4) !important;
+    /* 18px */
+    color: #0f172a !important;
+}
+
+.panel-body {
+    padding: 1.5rem !important;
+    background: transparent !important;
+}
+
+/* Form Inputs & Textareas */
+.form-control,
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(203, 213, 225, 0.8) !important;
+    border-radius: 10px !important;
+    padding: 0.6rem 1rem !important;
+    font-size: var(--font-size-sub) !important;
+    /* 14px */
+    color: #0f172a !important;
+    transition: all 0.2s ease !important;
+}
+
+.form-control:focus,
+input:focus,
+textarea:focus {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-color: #1e63ac !important;
+    box-shadow: 0 0 0 4px rgba(30, 99, 172, 0.15) !important;
+    outline: none !important;
+}
+
+/* Buttons */
+.btn-primary,
+.app-btn-primary {
+    background: linear-gradient(135deg, var(--blue), #2B7DD4) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 10px !important;
+    padding: 0.55rem 1.25rem !important;
+    font-weight: 500 !important;
+    font-size: var(--font-size-sub) !important;
+    /* 14px */
+    box-shadow: 0 4px 15px rgba(30, 99, 172, 0.28) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-primary:hover,
+.app-btn-primary:hover {
+    background: linear-gradient(135deg, #185290, #246bb8) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(30, 99, 172, 0.38) !important;
+}
+
+.btn-default,
+.app-btn-secondary {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    color: #1e293b !important;
+    border-radius: 10px !important;
+    padding: 0.55rem 1.15rem !important;
+    font-weight: 500 !important;
+    font-size: var(--font-size-sub) !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-default:hover,
+.app-btn-secondary:hover {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Modals */
+.modal-content {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22) !important;
+    overflow: hidden !important;
+}
+
+.modal-header {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+    padding: 1.25rem 1.5rem !important;
+}
+
+.modal-footer {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
+    padding: 1rem 1.5rem !important;
+}
+
+/* Floating Toasts */
+#popup-notifications-container {
+    position: fixed !important;
+    top: 24px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 9999 !important;
+    width: 90% !important;
+    max-width: 600px !important;
+}
+
+.popup-notification {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.16) !important;
+    padding: 0.9rem 1.25rem !important;
+}
+
+/* Remove Footer Copyright */
+body > footer,
+body > footer .credit,
+footer .credit {
+    display: none !important;
+}

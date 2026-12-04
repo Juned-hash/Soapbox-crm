@@ -1,0 +1,20 @@
+{
+    "labels": {
+        "Create OAuthAccount": "Create OAuth Account",
+        "Connection": "Connection"
+    },
+    "fields": {
+        "provider": "Provider",
+        "hasAccessToken": "Has Access Token",
+        "user": "User",
+        "loginHint": "Login Hint (Mailbox Email)",
+        "providerIsActive": "Provider is Active",
+        "data": "Data"
+    },
+    "tooltips": {
+        "loginHint": "Optional email address to prefill in the Microsoft login window (e.g. user@domain.com). If empty, the account picker will be displayed."
+    },
+    "links": {
+        "provider": "Provider"
+    }
+}
