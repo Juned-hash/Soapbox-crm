@@ -59,15 +59,13 @@ COPY docker/php.ini /usr/local/etc/php/conf.d/espocrm.ini
 # Set working directory
 WORKDIR /var/www/html
 
-# Copy project source code into container
-COPY . /var/www/html/
+# Copy project source code with correct ownership
+COPY --chown=www-data:www-data . /var/www/html/
 
 # Copy entrypoint script and ensure execute permissions
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh \
-    && chown -R www-data:www-data /var/www/html \
-    && chmod -R 755 /var/www/html \
-    && chmod -R 775 /var/www/html/data /var/www/html/custom /var/www/html/client/custom 2>/dev/null || true
+COPY --chown=root:root docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 # Declare persistent volumes
 VOLUME ["/var/www/html/data", "/var/www/html/custom", "/var/www/html/client/custom"]
@@ -82,4 +80,3 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
 # Set entrypoint and default command
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["apache2-foreground"]
-
